@@ -1,0 +1,324 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f7f8f4;
+  color: #203b34;
+  font:
+    16px "DM Sans Variable",
+    sans-serif;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button,
+.logo,
+.row,
+.composer,
+header > div,
+label {
+  display: flex;
+  align-items: center;
+}
+button {
+  cursor: pointer;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  padding: 10px;
+  color: #586960;
+  font-weight: 600;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+button:hover {
+  background: #e8eee8;
+  color: #184b3f;
+}
+button[title^="Delete"]:hover,
+[role="alert"] {
+  color: #b33434;
+}
+button:disabled {
+  cursor: wait;
+}
+button svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+header {
+  background: white;
+  border-bottom: 1px solid #e4e9e2;
+}
+header > div,
+.workspace {
+  width: min(1080px, 92%);
+  margin: auto;
+}
+header > div {
+  height: 80px;
+  gap: 20px;
+}
+.logo {
+  font-size: 28px;
+  letter-spacing: -1.4px;
+  gap: 10px;
+}
+.logo span {
+  background: #246152;
+  color: white;
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  border-radius: 11px;
+  transform: rotate(-7deg);
+  box-shadow: 3px 3px #f6be64;
+}
+.account {
+  margin-left: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #607269;
+  font-size: 14px;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 44px;
+  margin-top: 55px;
+  margin-bottom: 60px;
+}
+aside {
+  padding-top: 18px;
+  min-width: 0;
+}
+h2,
+h1,
+p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+h2 {
+  font-size: 21px;
+  letter-spacing: -0.6px;
+}
+aside h2 {
+  padding-left: 12px;
+  margin-bottom: 18px;
+}
+nav button,
+.new {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 13px;
+  gap: 12px;
+  margin-bottom: 4px;
+  font-size: 15px;
+  text-align: left;
+}
+nav span {
+  overflow-wrap: anywhere;
+}
+nav b {
+  margin-left: auto;
+  background: #fff9;
+  padding: 2px 8px;
+  font-size: 13px;
+  border-radius: 8px;
+}
+nav button[aria-current="true"] {
+  background: #dbece2;
+  color: #185443;
+}
+.new {
+  color: #246152;
+}
+section,
+dialog {
+  background: white;
+  border: 1px solid #e2e7df;
+  border-radius: 22px;
+  box-shadow: 0 5px 16px #2a443508;
+  padding: 36px;
+  min-width: 0;
+}
+section {
+  min-height: 470px;
+}
+h1 {
+  font-size: 32px;
+  letter-spacing: -1.1px;
+}
+.row h1,
+.row h2,
+label {
+  flex: 1;
+  min-width: 0;
+}
+small,
+p,
+.short {
+  color: #697970;
+}
+small {
+  display: block;
+  margin-top: 5px;
+}
+.primary,
+.danger {
+  color: white;
+  padding: 12px 19px;
+  background: #246152;
+}
+.primary:hover {
+  background: #194a3e;
+  color: white;
+}
+.danger,
+.danger:hover {
+  background: #ad3232;
+  color: white;
+}
+.composer {
+  gap: 8px;
+  margin: 26px 0 12px;
+}
+input:not([type="checkbox"]) {
+  background: #fafbf9;
+  border: 1px solid #dbe2dc;
+  padding: 11px 14px;
+  border-radius: 10px;
+  min-width: 0;
+  width: 100%;
+  outline-color: #387260;
+}
+.task {
+  border-bottom: 1px solid #edf0eb;
+  padding: 9px 0;
+}
+label {
+  gap: 14px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  padding: 8px 0;
+}
+[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: #246152;
+  flex: none;
+  cursor: pointer;
+}
+:checked + span {
+  color: #87918a;
+  text-decoration: line-through;
+}
+.task button {
+  color: #79877f;
+}
+.empty,
+.center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  text-align: center;
+}
+.center {
+  min-height: 100dvh;
+  gap: 28px;
+  padding: 16px;
+}
+.empty {
+  min-height: 395px;
+}
+.empty h1 {
+  font-size: 27px;
+}
+.empty button {
+  margin-top: 12px;
+}
+.short {
+  min-height: 180px;
+}
+dialog {
+  width: min(400px, 92%);
+  padding: 24px;
+  color: inherit;
+}
+dialog::backdrop {
+  background: #14282066;
+}
+dialog form {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (max-width: 760px) {
+  header > div {
+    height: 66px;
+    gap: 10px;
+  }
+  .account {
+    font-size: 12px;
+  }
+  .workspace {
+    display: block;
+    margin-top: 22px;
+  }
+  aside {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding: 0;
+    margin-bottom: 14px;
+  }
+  aside h2,
+  .new {
+    margin: 0;
+    padding: 9px 6px;
+  }
+  nav {
+    grid-column: 1/-1;
+    grid-row: 2;
+    display: flex;
+    overflow: auto;
+    gap: 5px;
+  }
+  nav button {
+    width: auto;
+    padding: 10px;
+  }
+  nav span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 50vw;
+  }
+  section {
+    padding: 20px 14px;
+    min-height: 360px;
+  }
+  h1,
+  .empty h1 {
+    font-size: 23px;
+  }
+  .empty {
+    min-height: 320px;
+  }
+  .primary {
+    padding-inline: 13px;
+  }
+  label {
+    gap: 8px;
+  }
+}
