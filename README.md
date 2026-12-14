@@ -2,6 +2,23 @@
 
 [Open Tidy](https://tidy-rose.vercel.app) · [Source code](https://github.com/zichrimerari/todo-app)
 
+## Demo login for judges
+
+[Sign in to the shared demo account](https://tidy-rose.vercel.app/login) with these credentials.
+
+| Field | Enter |
+| --- | --- |
+| Email | `judge+clerk_test@example.com` |
+| Password | `Example01` |
+
+> [!IMPORTANT]
+> **If prompted for a verification code, enter `424242`.**
+> This is a Clerk test account. No email will arrive. Enter the six digits directly on the verification screen.
+
+Everyone using this account can see and change its lists. Use sample data only, or [create your own account](https://tidy-rose.vercel.app/signup) to test registration.
+
+## About Tidy
+
 Tidy is a personal to-do app for phones and desktops. Sign up with an email and password, choose **New list**, and add a task. Check a task to strike it through or uncheck it to reopen it. Each list shows how many tasks are still open.
 
 You can rename lists, edit or delete tasks, and delete a list after confirming. Deleting a list also removes its tasks. Your lists are stored on the server, so signing in on another device brings back the same data.
@@ -48,4 +65,4 @@ The public demo uses Clerk development mode. [Clerk requires a domain you contro
 
 ## Reviewing the app
 
-Use a dedicated test account or sign up. To check persistence, create a list with two tasks, complete one and refresh. The list should show one open task. Sign in from a second browser to check the same list, then switch to a different account to verify isolation. Share judge credentials privately, outside this repository.
+To check persistence, create a list with two tasks, complete one and refresh. The list should show one open task. Sign in from a second browser to check the same list, then switch to a different account to verify isolation.
