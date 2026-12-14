@@ -1,10 +1,6 @@
 "use client";
 
-import {
-  useAuth,
-  useClerk,
-  useUser,
-} from "@clerk/nextjs";
+import { useAuth, useClerk, useUser } from "@clerk/nextjs";
 import {
   Check,
   Layers,
@@ -15,7 +11,7 @@ import {
   Trash2,
   X,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type Item = { id: number; text: string; done: boolean };
 type Group = { id: number; name: string; items: Item[] };
@@ -33,16 +29,9 @@ function Logo() {
   );
 }
 
-export default function Page() {
-  const { isLoaded, userId } = useAuth();
-  if (!isLoaded || !userId)
-    return (
-      <main className="center">
-        <Logo />
-        Loading…
-      </main>
-    );
-  return <Workspace key={userId} />;
+export default function WorkspacePage() {
+  const { userId } = useAuth();
+  return userId ? <Workspace key={userId} /> : null;
 }
 
 function Paper() {
@@ -104,6 +93,7 @@ function Workspace() {
   >();
   const [editing, edit] = useState<Item>();
   const [busy, setBusy] = useState(false);
+  const syncing = useRef(false);
   const [error, setError] = useState("");
   const [draft, setDraft] = useState("");
   const list = lists?.find((l) => l.id === selected) ?? lists?.[0];
@@ -126,21 +116,29 @@ function Workspace() {
           ? "Session expired. Refresh to sign in."
           : response.status === 404
             ? "This list or task no longer exists. Refresh the page."
-            : "Could not reach your lists. Please try again.",
+            : method === "GET"
+              ? "Check your connection or try again in a moment."
+              : "Couldn’t save your changes. Please try again.",
       );
     if (response.status !== 204) return response.json();
   }
 
   async function sync(action?: () => Promise<void>) {
+    if (syncing.current) return;
+    syncing.current = true;
     setBusy(true);
     setError("");
+    let loadingLists = false;
     try {
       await action?.();
       show(undefined);
+      loadingLists = true;
       setLists(await request("lists"));
     } catch (e) {
+      if (loadingLists) setLists(undefined);
       setError(e instanceof Error ? e.message : "Please try again.");
     } finally {
+      syncing.current = false;
       setBusy(false);
     }
   }
@@ -221,19 +219,31 @@ function Workspace() {
           </button>
         </aside>
         <section>
-          {!dialog && warning}
+          {lists && !dialog && warning}
           {!lists ? (
-            error ? (
-              <button onClick={() => sync()}>Retry</button>
-            ) : (
-              "Loading lists…"
-            )
+            <div className="empty">
+              {error ? (
+                <>
+                  <h1>We couldn’t load your lists</h1>
+                  <p role="status">{error}</p>
+                  <button className="primary" onClick={() => sync()}>
+                    Try again
+                  </button>
+                </>
+              ) : (
+                <p role="status">Loading lists…</p>
+              )}
+            </div>
           ) : !list ? (
             <div className="empty">
               <Paper />
               <h1>Create your first list</h1>
               <p>Give your tasks a place to land.</p>
-              <button className="primary" onClick={() => show("New list")}>
+              <button
+                className="primary"
+                disabled={busy}
+                onClick={() => show("New list")}
+              >
                 <Plus />
                 New list
               </button>

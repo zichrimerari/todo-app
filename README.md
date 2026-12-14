@@ -1,51 +1,51 @@
 # Tidy
 
-A responsive to-do app built with Next.js, TypeScript, Clerk and FastAPI. Create, rename and delete lists, edit tasks, and tick them off or reopen them. Each list displays its open count. Deleting a list requires confirmation and removes its tasks.
+[Open Tidy](https://tidy-rose.vercel.app) · [Source code](https://github.com/zichrimerari/todo-app)
 
-Clerk handles passwords and sessions. FastAPI verifies the signed session token against Clerk’s public keys, checks the issuer and app origin, and restricts database queries to the signed-in user. SQLAlchemy creates the tables on first authenticated use.
+Tidy is a personal to-do app for phones and desktops. Sign up with an email and password, choose **New list**, and add a task. Check a task to strike it through or uncheck it to reopen it. Each list shows how many tasks are still open.
 
-## Project layout
+You can rename lists, edit or delete tasks, and delete a list after confirming. Deleting a list also removes its tasks. Your lists are stored on the server, so signing in on another device brings back the same data.
 
-- `src/frontend/` contains the workspace UI and styles.
-- `src/backend/` contains FastAPI routes, Clerk token verification and database setup.
-- `app/` and `proxy.ts` are the Next.js entry points. Signed-out visitors go to `/login`.
-- `api/index.py` exposes the FastAPI app to Vercel. Every list and item request requires a valid Clerk session token.
+## How it works
 
-## Local setup
+- **Frontend** — Next.js, React and TypeScript. Clerk manages passwords and sessions. Signed-out visitors go to the login page.
+- **Backend** — FastAPI checks the signature, issuer, expiry and origin of each Clerk session token. Database queries use the signed-in user's ID to enforce ownership, including when a request supplies a list or task ID.
+- **Hosting and storage** — Vercel serves the web app and Python API over HTTPS. SQLAlchemy uses PostgreSQL on Vercel and SQLite locally. The first authenticated request creates the tables.
 
-Use Node.js 22, npm and uv. From the repository root run
+## Run locally
+
+Install Node.js 22 with npm and [uv](https://docs.astral.sh/uv/). The project pins Python 3.12. Create a [Clerk development application](https://dashboard.clerk.com/) with email and password authentication enabled.
 
 ```sh
+git clone https://github.com/zichrimerari/todo-app.git
+cd todo-app
 npm ci
 uv sync --locked
 cp -n .env.example .env
 ```
 
-Use a [Clerk application](https://dashboard.clerk.com/) with email and password enabled. Disable social sign-in and other optional methods. In the root `.env`, set `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY` using the same Clerk development instance. Only the publishable key belongs in client code. Keep the default origin and SQLite URL.
+In the root `.env`, set `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY` from the same Clerk instance. Keep `APP_ORIGIN=http://localhost:3000` and `DATABASE_URL=sqlite:///tasks.sqlite3`. Keep the secret key and database credentials out of Git.
 
-In separate terminals from the repository root run
+Start FastAPI in one terminal from the repository root.
 
 ```sh
 uv run uvicorn src.backend.main:app --reload
 ```
 
+Start Next.js in a second terminal from the same directory.
+
 ```sh
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000). Next.js forwards API requests to port 8000. SQLite stores data in `tasks.sqlite3`. Restart both processes after changing configuration.
+Open [localhost:3000](http://localhost:3000). Next.js forwards `/api` requests to FastAPI on port 8000. Restart both processes after changing environment variables.
 
-## Hosting
+## Deployment and known limitations
 
-Prepared for Vercel Hobby (personal, noncommercial use) with Neon Free PostgreSQL. No deployment is live yet.
+Import the repository root into Vercel using the Next.js preset. Set both Clerk keys and a TLS-enabled PostgreSQL `DATABASE_URL` (for example, a pooled Neon connection string). Set `APP_ORIGIN` to the exact HTTPS origin without a trailing slash, or leave it unset to use Vercel's production URL. Redeploy after changing variables.
 
-1. Create a Neon database and copy the pooled PostgreSQL connection string, including the SSL settings.
-2. Import this repository into Vercel as Next.js using the repository root. The Python function lives in `api/index.py` and `vercel.json` routes API requests to it.
-3. Set `DATABASE_URL` to the Neon connection string and configure both Clerk keys in the project environment settings. Keep the database URL private. Set `APP_ORIGIN` to the exact public HTTPS origin without a trailing slash, or leave it unset to use Vercel’s production URL.
-4. Configure Clerk for that origin, deploy and check sign-up, refresh, logout and login in another browser. Confirm that a second account sees none of the first account’s lists.
+The public demo uses Clerk development mode. [Clerk requires a domain you control for production](https://clerk.com/docs/guides/development/deployment/vercel). Use test data only. Preview URLs need their own allowed origin. Local SQLite data does not transfer to the hosted database.
 
-## Limitations
+## Reviewing the app
 
-Configure both Clerk keys before starting Next.js. Live authentication, Vercel routing and PostgreSQL still need verification. Only the configured origin is accepted, so preview URLs require their own configuration. Free tiers have usage limits and the first request after inactivity may be slower.
-
-For judging, create a dedicated account on the live site, add a list with both completed and open tasks, and share its credentials privately.
+Use a dedicated test account or sign up. To check persistence, create a list with two tasks, complete one and refresh. The list should show one open task. Sign in from a second browser to check the same list, then switch to a different account to verify isolation. Share judge credentials privately, outside this repository.

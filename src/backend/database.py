@@ -1,5 +1,6 @@
 import os
 from functools import lru_cache
+from threading import Lock
 
 from dotenv import load_dotenv
 from sqlalchemy import (
@@ -55,6 +56,11 @@ items = Table(
 )
 
 
+_schema_lock = Lock()
+
+
 @lru_cache
 def initialize():
-    schema.create_all(engine)
+    # Concurrent first requests can both miss the cache before either returns.
+    with _schema_lock:
+        schema.create_all(engine)
